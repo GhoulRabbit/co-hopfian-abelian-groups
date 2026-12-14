@@ -1,0 +1,448 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\Rist}{\operatorname{Rist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\llog}{\mathcal L}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\AB}{\mathrm{Ab}_{\omega}}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\ps}{\psi}
+\newcommand{\MA}{\mathcal A}
+\newcommand{\up}{\upharpoonright}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\vars}{\operatorname{var}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Emb}{\operatorname{Emb}}
+\newcommand{\plimit}{\varprojlim}
+\hypersetup{pdftitle={Co-Hopfian abelian groups are complete coanalytic},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Co-Hopfian abelian groups are\\complete coanalytic\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+13 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+We prove that the co-Hopfian groups form a complete coanalytic set among countable abelian groups, answering Question~1.8 of Paolini and Shelah. The result holds for every prescribed infinite profinite abelian completion with finite primary factors. We construct dense subgroups whose self-embeddings all extend to automorphisms of the completion. To decide whether the inverses preserve the subgroup, we represent endomorphisms modulo maps with torsion image by coherent sequences of polynomials. Tracking a single variable in such a sequence recovers a branch of a tree.
+
+\section{Inverting an embedding}
+
+Suppose an endomorphism $f$ of an abelian group $G$ induces a bijection on every quotient $G/nG$. To solve $f(x)=y$ we can solve the equation modulo each $n$. Uniqueness makes the solutions compatible. If all the $G/nG$ are finite, we have found a solution in the profinite completion. What forces it to lie in $G$?
+
+For an example of the difficulty, write $C_p$ for the cyclic group of prime order $p$. There is a countable group
+\[
+           \bigoplus_p C_p \ \leq\ G\ \leq\ \prod_p C_p
+\]
+and an endomorphism which acts by a nonzero scalar at every coordinate, yet misses a specified element of $G$. In the simplest instance, the group modulo its torsion is the additive group of $\Q[X]$, and the induced map multiplies by $X$. To lift $1$ we would need a polynomial $q$ with $Xq=1$. At the individual primes we only need to invert nonzero values of $X$. We will arrange that the existence of \emph{any} injective endomorphism missing an element is equivalent to the existence of a branch through a given tree.
+
+A group is \emph{co-Hopfian} if every injective endomorphism is onto, and \emph{Hopfian} if every surjective endomorphism is injective. Let $\AB$ be the space of abelian group laws on $\N=\{0,1,\ldots\}$, with the topology of pointwise convergence of the operations. Write $\CH$ for its co-Hopfian members. We use additive notation throughout. The profinite completion $\widehat G$ uses all finite quotients. For an abelian profinite group $P$ put
+\[
+             \mathcal F(P)=\{G\in\AB:\widehat G\simeq P\},
+\]
+where the isomorphism is topological. Write $P=\prod_p H_p$ for its primary decomposition, obtained by taking the inverse limits of the primary factors of its finite quotients.
+
+\begin{theorem}\label{trichotomy}
+The following alternatives exhaust the possibilities.
+\begin{enumerate}
+\item If some $H_p$ is infinite, $\CH\cap\mathcal F(P)$ is empty.
+\item If $P$ is finite, $\CH\cap\mathcal F(P)$ is Borel.
+\item If all $H_p$ are finite and $P$ is infinite, $\mathcal F(P)$ is Borel and $\CH\cap\mathcal F(P)$ is complete coanalytic. The hardness holds under continuous reductions already on a family of reduced Hopfian groups in the fiber.
+\end{enumerate}
+In particular $\CH$ is complete coanalytic.
+\end{theorem}
+
+Here coanalytic means that the complement is the projection of a Borel set in a product with Baire space. Completeness means in addition that every coanalytic subset of Baire space continuously reduces to the set in question. A group is reduced if it contains no nonzero divisible subgroup. We use the descriptive set theoretic terminology and Borel selection theorems of \cite{kechris}.
+
+Paolini and Shelah \cite[Theorems 1.5 and 1.6]{ps} proved completeness for Hopficity among countable torsion-free abelian groups and for co-Hopfianity among countable groups of nilpotency class at most two. They asked in Question~1.8 for co-Hopfianity among the abelian groups. Their Theorem~1.7 gives a strong necessary condition. For a reduced countable co-Hopfian group the primary torsion groups are finite and the group embeds in their product. We use this theorem for the first alternative. For the third we work directly inside \emph{every} infinite product allowed by the condition.
+
+The distinction between the group and its completion also arises in work of Baik and Jang \cite{bj}. They constructed two finitely generated residually finite groups with isomorphic profinite completions and opposite co-Hopfian behavior. Our groups are abelian and infinitely generated. Here the complexity persists throughout a specified range of completions. The constructions of mixed groups with prescribed torsion in \cite{ags} concern cardinality and bounded endomorphisms. The ideal we use consists of endomorphisms with torsion image, which may have unbounded exponent.
+
+For the rest of the introduction assume we are in case~3. Put
+\[
+        S=\{p:H_p\ne 0\},\qquad D=\bigoplus_{p\in S}H_p,
+        \qquad P=\prod_{p\in S}H_p .
+\]
+A tree $T$ is a nonempty initial-segment closed subset of $\N^{<\N}$. Write $\Tr$ for the closed space of trees coded by their characteristic functions, $[T]$ for the set of $b\in\N^{\N}$ with $b\up n\in T$ for all $n$, and $\WF$ for $\{T:[T]=\varnothing\}$.
+
+\begin{theorem}\label{family}
+There is a continuous assignment of group laws $T\mapsto G_T$ on a fixed countably infinite set, with realizations $D\leq G_T\leq P$, having the following properties.
+\begin{enumerate}
+\item $D\prec G_T\prec P$ in the language of abelian groups, $\Tor(G_T)=D$, $G_T/D\simeq\Q^{(\N)}$ and the inclusion induces $\widehat{G_T}\simeq P$.
+\item The groups are Hopfian. The automorphisms of all $G_T$ extend to the same subgroup of $\Aut(P)$. The pointwise convergence topologies from the discrete groups $G_T$ also agree under this identification.
+\item If $T\ne U$, every homomorphism $G_T\to G_U$ has image in $D$. The class of all copies of the $G_T$ is Borel with smooth isomorphism.
+\item $G_T$ is co-Hopfian exactly when $T$ is well-founded. Every proper self-embedding is elementary and has cokernel isomorphic to $\Q^{(\N)}$.
+\end{enumerate}
+\end{theorem}
+
+The notation $\prec$ denotes elementary substructure. Smoothness here means that a Borel assignment of a tree to each copy classifies these groups up to isomorphism. We also give a continuous passage from a branch to a proper self-embedding and a continuous left inverse on the space of such embeddings. For computable $T$ and $H_p=C_p$ at all primes, the Turing degrees realized by the proper self-embeddings are precisely the degrees computing some member of $[T]$.
+
+The one-variable example gives the obstruction to surjectivity. To encode a tree we need a sequence of such obstructions, one at each level, with a rule relating consecutive levels. We partition the primes into infinite blocks and evaluate a polynomial on each block. One family of blocks records vectors $q_n$. A second records
+\[
+                        q_n+\ps_n(q_{n+1}).
+\]
+The maps $\ps_n$ substitute a parent variable for each surviving child variable. Comparing multiplication on the two families forces the multipliers to be compatible under the substitutions. The $q_n$ have finite support in $n$, keeping the group countable. The multipliers can be nonzero at every level, leaving room for an infinite branch.
+
+\section{What the finite quotients determine}\label{completion}
+
+We record the elementary algebra of the completion, including the descriptive upper bounds needed in Theorem~\ref{trichotomy}. Write $nG=\{ng:g\in G\}$ for $n\geq1$.
+
+\begin{lemma}\label{fiber}
+If every $H_p$ is finite, then
+\[
+          G\in\mathcal F(P) \quad\Longleftrightarrow\quad
+          G/nG\simeq P/nP\quad\text{for all }n\geq1.
+\]
+In this case the kernel $K$ of $G\to\widehat G$ is divisible. Under an identification of the completion with $P$, the image $L$ contains $D$ and $L/D$ is a rational vector space.
+\end{lemma}
+
+\begin{proof}
+Finite quotients separate the elements of a bounded abelian group. In fact, a character of a cyclic subgroup into $\Q/\Z$ extends by divisibility, and an exponent bound makes the image of the extension finite. The extension fact follows by adjoining one generator at a time and solving the single equation imposed by its least positive multiple in the old subgroup, if such a multiple exists.
+
+Suppose $\widehat G=P$. Then $P/nP$ is finite and the map $G/nG\to P/nP$ is onto by density. Every finite quotient of $G/nG$ factors through this map by the universal property of the completion. Separation proves injectivity. Conversely, the finite quotients $G/nG$ in the display are cofinal among all finite quotients. For a fixed $p$ the maps $G/p^{i+1}G\to G/p^iG$ are onto and become isomorphisms once $p^iH_p=0$, by comparison of orders. The Chinese remainder theorem now gives the inverse limit $\prod_p H_p$. These tests are Borel since isomorphism of $G/nG$ to a prescribed finite group can be tested on a finite tuple of representatives, with one further universal quantifier over $G$.
+
+Here $K=\bigcap_n nG$. Given $x\in K$ and a prime $p$, choose $e\geq1$ with $p^eH_p=0$. Stabilization gives $p^eG=p^{e+1}G$, so $x=py$ for some $y\in p^eG$. Then $y\in p^iG$ for every $i$. For $(m,p)=1$ we have $py\in mG$ and hence $y\in mG$. Thus $y\in K$, proving divisibility.
+
+For $g\in G$ choose $z$ with $p^e g=p^{2e}z$. The element $g-p^e z$ is killed by $p^e$ and its image in $P$ has the same $p$-coordinate as $g$. Every value in $H_p$ occurs, so $D\subseteq L$. Since $G/pG\simeq H_p/pH_p$ via projection, $L=D+pL$ for every $p$. Finally $P/D$ is torsion-free, since $nx\in D$ forces $x$ to vanish off a finite set together with the primes dividing $n$. This proves the assertion about $L/D$.
+\end{proof}
+
+Conversely, let $D\leq L\leq P$ with $L/D$ divisible. Then
+\begin{equation}\label{division}
+       nL=L\cap nP,\qquad L/nL\xrightarrow{\ \sim\ }P/nP .
+\end{equation}
+Indeed $L=D+nL$, and $D\cap nP=nD$ by finite support. The finite quotients in \eqref{division} give the completion $P$ by the same inverse limit. Such $L$ is reduced since each projection kills divisible subgroups. Also $P/D$ is divisible, by dividing away from the primes of $n$. Thus purity of $L$ in $P$ gives divisibility of $L/D$, as in the opening example.
+
+\begin{lemma}\label{coord}
+For $D\leq L,L'\leq P$ with both quotients by $D$ divisible, every homomorphism $L\to L'$ is the restriction of a unique product $\prod_p u_p$ with $u_p\in\End(H_p)$. The restriction is injective exactly when every $u_p$ is invertible. Every surjective map of this form is injective.
+\end{lemma}
+\begin{proof}
+Each primary subgroup $H_p$ maps into $H_p$. The $p$-component of the map minus the composition of projection with its restriction $u_p$ vanishes on $D$, hence factors through the divisible group $L/D$ into a finite group. This difference is zero. Injectivity can be tested on the primary subgroups, and surjectivity forces each $u_p$ onto.
+\end{proof}
+
+\begin{proposition}\label{small}
+The first two assertions of Theorem~\ref{trichotomy} hold.
+\end{proposition}
+\begin{proof}
+Split off the maximal divisible subgroup of a countable co-Hopfian group $G$. Divisibility gives a retraction by the extension argument above. The reduced summand $A$ is co-Hopfian, since an embedding of $A$ extends by the identity on the other summand. The divisible summand contributes no finite quotient. By \cite[Theorem~1.7]{ps} the groups $A_p=\Tor_p(A)$ are finite and $A$ embeds in $\prod_p A_p$. For finite $A$ these assertions hold directly. The embedding maps each $A_p$ onto its coordinate by finiteness. The image thus contains the direct sum. Fix $p$ and multiply all other coordinates by $p$, keeping the $p$-coordinate fixed. This preserves the image since it differs from multiplication by $p$ by a map into $A_p$. It is injective and hence surjective. Modulo torsion it induces multiplication by $p$. Consequently $A/\Tor(A)$ is divisible, and \eqref{division} identifies $\widehat G$ with $\prod_p A_p$.
+
+Now let $P$ be finite of exponent $h$, taking $h=1$ for the trivial group. On $\mathcal F(P)$, Lemma~\ref{fiber} gives $K=hG$ and $G\simeq K\oplus P$. A divisible abelian group $K$ is co-Hopfian exactly when its rational rank and every dimension $\dim_{\mathbb F_p}K[p]$ are finite. Here $K[p]$ is the subgroup killed by $p$. For clarity, its basis elements lift by successive $p$-division to independent copies of the Prüfer group. In a nontrivial relation, multiplying by $p^{j-1}$ for the largest summand order $p^j$ gives a nontrivial relation in the order-$p$ layer. These copies exhaust the primary torsion by induction on the order. Their sum over all primes splits off and the remaining summand is a rational vector space. An infinite multiplicity allows a shift. With finite multiplicities at each prime an injection is onto each finite layer $K[p^j]$ and hence onto torsion. It induces an injection on the rational quotient, which is onto in finite dimension. This proves the criterion for $K$. An injective endomorphism of $G$ preserves $K$, and once onto $K$ it induces an injection on the finite quotient. Conversely an injection of $K$ extends by the identity on $P$. All these rank tests on $hG$ are Borel. For rational rank one tests finite tuples for integer linear independence. This proves the second assertion.
+\end{proof}
+
+We will use the following strengthening of purity when $S$ is infinite.
+
+\begin{lemma}\label{elementary}
+If $D\leq L\leq P$ and $L/D$ is divisible, then $D\prec L\prec P$.
+\end{lemma}
+\begin{proof}
+Uniformly in these groups, name the elements of $D$ and add predicates for projection to a prescribed value on finitely many coordinates. We eliminate a single existential quantifier from a conjunction of equations, projection conditions and their negations. Enlarge the finite set $J$ of coordinates mentioned to include all primes in $S$ dividing any nonzero coefficient of the quantified variable $y$. Split off $\prod_{p\in J}H_p$ and enumerate the finitely many choices for this part of $y$. Checking the $J$-parts amounts to finite projection tests on the parameters.
+
+On the remaining group each nonzero coefficient of $y$ acts bijectively by \eqref{division}. In applying a negated equation we require a disequality on the remaining group only if equality holds on $J$. If an equation determines $y$ on the remaining group, substitute and clear its coefficient. Otherwise each disequality involving $y$ excludes one value, and infinitely many values are available. Conditions independent of $y$ remain. Equality on the remaining group says the difference lies in the finite subgroup supported on $J$, a finite disjunction of equations with named constants. This eliminates the quantifier. Finite disjunctions and negation give the assertion for all formulas, and the expanded predicates restrict compatibly along the inclusions.
+\end{proof}
+
+\section{Polynomial multipliers on blocks of primes}\label{multipliers}
+
+Fix an infinite $S$ and a product as in case~3. For $p\in S$ choose $c_p\in H_p$ of order the exponent $p^{e(p)}$ of $H_p$. It generates a direct summand. Put $E_p=\Z/p^{e(p)}\Z$, acting on $H_p$. Fix a partition of $S$ into infinite sets
+\[
+                       A_0,B_0,A_1,B_1,\ldots .
+\]
+We call these sets blocks. Let $R$ be a polynomial ring over $\Q$ in countably infinitely many commuting indeterminates. Each polynomial uses only finitely many variables.
+
+\begin{lemma}\label{evaluate}
+There are functions $\lambda_p:R\to E_p$ with $\lambda_p(0)=0$ and $\lambda_p(1)=1$ which preserve the sum and product of each fixed pair outside a finite set of primes. Each fixed $a\ne0$ has $\lambda_p(a)\in E_p^\times$ outside a finite set. For a computable list of variables the functions and bounds on the exceptional primes are effective given $p$ and $e(p)$.
+\end{lemma}
+\begin{proof}
+Enumerate the nonzero polynomials $f_1,f_2,\ldots$. For $k\geq1$ clear denominators to obtain integral polynomials $g_i$ for $i\leq k$. Choose a strictly increasing computable sequence $M_k$ larger than all these denominators, the absolute values of the coefficients of the $g_i$, and the total degree of $\prod_{i\le k}g_i$. At $p$ take the largest $k$ with $M_k<p$, using $0$ for an empty list. The indicated product reduces to a nonzero polynomial over $\mathbb F_p$ of degree less than $p$. It has a nonzero value on a tuple over that field. This follows by induction on the variables, first making a nonzero leading coefficient nonzero and then avoiding the finitely many roots. Use the first such tuple in a fixed order, lift its entries to $\{0,\ldots,p-1\}$ and set all unused variables to zero. At $k=0$ use the zero tuple.
+
+Evaluate at this point in $E_p$ when the coefficients of the input are $p$-integral and return zero otherwise. A fixed ring calculation is respected away from the denominators. For $p>M_i$ the value of $f_i$ is nonzero modulo $p$, hence a unit in $E_p$.
+\end{proof}
+
+Consequently every block $C$ carries a copy of $R$ in the quotient ring of $\prod_{p\in C}E_p$ by the finite-support ideal. We write $a[C]$ for the element of $P$ with values $\lambda_p(a)c_p$ on $C$ and zero elsewhere. Passage to $P/D$ makes $a\mapsto a[C]+D$ an injective $\Q$-linear map. These maps on distinct blocks have independent images for finite sums.
+
+\subsection{One block}
+
+Here is the example from the introduction. Take $H_p=C_p$ at all primes and identify $c_p$ with $1$. Use only $\Q[X]$ and treat the primes as a single block. Let $L$ consist of the sequences $(\lambda_p(q))_p$, $q\in\Q[X]$, and their finite modifications. By Lemma~\ref{evaluate} this is a subgroup and $L/D=\Q[X]$ under the evaluation map. Multiply at $p$ by $\lambda_p(X)$, changing every zero to $1$. There are only finitely many changes. The action on $L/D$ is multiplication by $X$, which misses $1$. On $P$ the inverse is given by the reciprocal scalars. Its value at the all-ones vector lies outside $L$.
+
+\subsection{Two blocks per level}
+
+If we simply repeated this construction on disjoint blocks, a choice of multiplier on one block would impose no condition on the next. We therefore record one extra sum per level.
+
+Let $\ps=(\ps_n:R\to R)_{n\in\N}$ be any sequence of unital $\Q$-algebra homomorphisms, directed from level $n+1$ to level $n$. For $q\in\Vv=\bigoplus_{n\in\N}R$ define
+\begin{equation}\label{lift}
+  \ell_\ps(q)=\sum_n q_n[A_n]
+              +\sum_n\big(q_n+\ps_n(q_{n+1})\big)[B_n],
+  \qquad L_\ps=D+\ell_\ps(\Vv).
+\end{equation}
+The sums are finite over the blocks. The map $\ell_\ps$ need not be additive in $P$. Its reduction modulo $D$ is linear and injective by the $A_n$ coordinates. Thus $L_\ps$ is a subgroup and $L_\ps/D\simeq\Vv$ as additive groups. In particular $L_\ps$ is countable. Equations \eqref{division} and Lemmas~\ref{coord} and~\ref{elementary} apply.
+
+For a single arrow the three entries are
+\[
+                        (q_0,q_1,q_0+\ps_0(q_1)).
+\]
+Setting $q_1=0$ shows that a coordinate multiplier preserving this relation must have equal first and third factors. Setting $q_0=0$ and $q_1=1$ then identifies the third factor as the image of the second under $\ps_0$. The next proposition shows why all maps, including maps between distinct groups, must act in this way.
+
+\begin{proposition}\label{cross}
+Let $\ps,\theta$ be two sequences as above. For $u=(u_p)_{p\in S}\in\prod_p\End(H_p)$, the following are equivalent.
+\begin{enumerate}
+\item $u(L_\ps)\subseteq L_\theta$.
+\item There is a sequence $r_n\in R$ such that for each $n$
+\begin{align}
+  u_p(c_p)&=\lambda_p(r_n)c_p
+        &&\text{for all but finitely many }p\in A_n\cup B_n,\label{co}\\
+  r_n&=\theta_n(r_{n+1}), \qquad
+  r_n\ps_n(a)=r_n\theta_n(a) &&\text{for every }a\in R.\label{crosscond}
+\end{align}
+\end{enumerate}
+The sequence is unique, and the induced map on $\Vv$ is $q\mapsto(r_n q_n)_n$. Every sequence satisfying \eqref{crosscond} occurs. It admits an injective lift exactly when each $r_n$ is nonzero.
+\end{proposition}
+
+\begin{proof}
+Let $\delta_n(a)$ have entry $a$ at $n$ and zero elsewhere. The lift of $\delta_n(1)$ has value $c_p$ throughout $A_n$ and $B_n$, and also throughout $B_{n-1}$ if $n>0$. Elsewhere it vanishes. Apply $u$ and read its image on the $A$-blocks modulo finite support. Only $A_n$ can contribute, so the output vector in $\Vv$ is $\delta_n(r_n)$ for a unique $r_n$. Reading $B_n$ now gives \eqref{co} on that block as well.
+
+For arbitrary $q$, $E_p$-linearity of $u_p$ and Lemma~\ref{evaluate} give the output $r_nq_n$ on $A_n$ modulo finite support. Comparing the two descriptions on $B_n$ and using injectivity there yields
+\[
+ r_n\big(q_n+\ps_n(q_{n+1})\big)=r_nq_n+\theta_n(r_{n+1}q_{n+1}).
+\]
+Taking $q_{n+1}=1$ and then arbitrary $q_{n+1}$ gives \eqref{crosscond}. Conversely these identities ensure agreement off a finite subset of each active block. Each input uses only finitely many blocks, so the total discrepancy is in $D$. This proves sufficiency even though \eqref{co} imposes no common finite exceptional set.
+
+For a lift take scalar multiplication by $\lambda_p(r_n)$ on $H_p$ for $p\in A_n\cup B_n$. When $r_n\ne0$, the scalar is a unit with finitely many exceptions on these two blocks. Replace each exceptional scalar by $1$ to obtain an invertible coordinate there. When $r_n=0$, every lift kills $c_p$ for cofinitely many $p\in A_n$, so it fails to be injective.
+\end{proof}
+
+\begin{corollary}\label{ring}
+Let $I_\ps$ be the ideal of endomorphisms of $L_\ps$ with torsion image. There is a ring isomorphism
+\[
+           \End(L_\ps)/I_\ps\ \simeq\
+           \plimit (R\xleftarrow{\ps_0}R\xleftarrow{\ps_1} R
+              \xleftarrow{\ps_2}\cdots).
+\]
+For an injective endomorphism with sequence $r$ the cokernel is
+\[
+                            \bigoplus_{n\in\N} R/r_n R
+\]
+as an additive group. Such a map is onto exactly when all $r_n$ are the same nonzero rational. The group $L_\ps$ is co-Hopfian exactly when the inverse limit consists of the constant rational sequences.
+\end{corollary}
+\begin{proof}
+Reduction modulo $D$ is a ring map with kernel $I_\ps$, and Proposition~\ref{cross} gives its image. For an injection the map on $D$ is onto by Lemma~\ref{coord}, so taking the cokernel commutes with passage to $\Vv$. The only units of $R$ are the nonzero constants, by total degree, and the bonding maps fix them.
+
+For the last assertion suppose a coherent sequence has a nonconstant entry $r_j$. Then every later entry is nonconstant. Subtract the constant sequence with value $r_0$ if $r_0$ is rational, and then add $1$ in that case. The resulting sequence has nonzero initial entry, so every entry is nonzero. It still has a nonconstant entry and thus lifts to a proper self-embedding. The converse follows from the cokernel calculation.
+\end{proof}
+
+Every proper self-embedding here has cokernel $\Q^{(\N)}$. Indeed each index from the first nonconstant entry onward contributes a nonzero rational vector space, and the sum is countable. Its image contains $D$ and has divisible quotient by $D$, so by Lemma~\ref{elementary} that image is elementary in $P$ and hence in $L_\ps$.
+
+For $H_p=C_p$ the kernel $I_\ps$ is precisely the scalar tuples supported on a finite set in each block. Taking one nonzero coordinate from every block gives a map with torsion image of unbounded exponent. Confusing this ideal with the finite-support ideal would invalidate the lifting step.
+
+\section{Reading a branch from an arbitrary embedding}\label{tree}
+
+Index the variables of $R$ as $X_s$ for $s\in\N^{<\N}$, together with one more variable $Z$. For $s\ne\varnothing$ write $s^-$ for its immediate predecessor. Fix a computable sequence $(v_n)$ listing every finite sequence infinitely often. For a tree $T$ define substitutions
+\begin{align}
+ \ps^T_n(X_s)&=
+  \begin{cases}
+   X_{s^-}&\text{if } |s|=n+1\text{ and }s\in T,\\
+   0&\text{otherwise},
+  \end{cases}\label{parent}\\
+ \ps^T_n(Z)&=\mathbf 1_{\{v_n\in T\}}.\label{tag}
+\end{align}
+Set $G_T=L_{\ps^T}$. The function of $Z$ is to distinguish different trees arbitrarily far out in the sequence of maps. Every substitution removes $Z$.
+
+\begin{lemma}\label{track}
+The inverse limit for $\ps^T$ contains a nonconstant polynomial at some level if and only if $[T]\ne\varnothing$.
+\end{lemma}
+\begin{proof}
+A branch $b$ gives $r_n=X_{b\up n}$, with $\ps^T_n(r_{n+1})=r_n$ for every $n$.
+
+Conversely let $r_n=\ps^T_n(r_{n+1})$. Every variable occurring in $r_n$ is $X_s$ for some $s\in T$ of length $n$. If $X_s$ occurs, then $X_t$ occurs in $r_{n+1}$ for at least one child $t$ of $s$ in $T$. Indeed the subring generated by variables whose substitutions omit $X_s$ maps into the ring of polynomials omitting $X_s$. Cancellation may remove a variable. Every surviving variable must come from one of the inputs.
+
+Start at the first nonconstant $r_j$, take any one of its variables and iterate the preceding step. The initial segments of its index supply the levels below $j$. The result is an infinite branch.
+\end{proof}
+
+Together with Corollary~\ref{ring}, the lemma proves the required equivalence. For the forward construction the missing element is concrete. Take a lift with invertible coordinates of the branch sequence. In the first component of $\Vv$ its image is the ideal $(X_{\varnothing})$, so $\ell_{\ps^T}(\delta_0(1))$ is missed. On each quotient $G_T/mG_T$ the map is a bijection.
+
+To see the role of cancellation, let $s$ have children $t$ and $u$. Both $X_t$ and $X_u$ map to $X_s$, so $1+X_t-X_u$ maps to $1$. Checking only the zeroth multiplier could miss a proper embedding. Starting at the first level with a nonconstant polynomial also works when a tree has arbitrarily long finite branches and no infinite branch. In that case the process of continuing an occurrence forever is impossible.
+
+\begin{proposition}\label{distinct}
+For distinct trees $T,U$ every map from $G_T$ to $G_U$ has torsion image. The automorphism groups of all the $G_T$ identify with one and the same group
+\[
+\begin{split}
+ \mathcal A=\big\{u\in\prod_{p\in S}\Aut(H_p):\
+       &\text{there is }a\in\Q^\times\text{ such that, for each }n,\\
+       &u_p(c_p)=\lambda_p(a)c_p
+          \text{ for cofinitely many }p\in A_n\cup B_n\big\}.
+\end{split}
+\]
+The topologies on $\mathcal A$ induced by pointwise convergence on the discrete $G_T$ coincide.
+\end{proposition}
+\begin{proof}
+Apply \eqref{crosscond} with $a=Z$ there. At infinitely many $n$ the two substitutions of $Z$ differ by $1$ or $-1$. Then $r_n=0$ at those levels, forcing every earlier entry to vanish. This proves the assertion on maps between distinct groups. The formula for $\mathcal A$ follows from Proposition~\ref{cross} and Corollary~\ref{ring}.
+
+A neighborhood basis at the identity is obtained by fixing finitely many elements of $D$ and fixing the lifts of finitely many $\delta_n(1)$. In fact, to fix $\ell_{\ps^T}(q)$ one may fix the lifts of $\delta_n(1)$ for the finitely many $n$ in the support of $q$. This fixes $c_p$ on all involved blocks, hence all the required multiples of $c_p$. The lifts of the $\delta_n(1)$ and the elements of $D$ are the same in $P$ for every tree. This proves the assertion on topologies.
+\end{proof}
+
+The topology just described takes account of a whole infinite block at once. The subgroup topology inherited from the product of the finite $\Aut(H_p)$ tests only finitely many coordinates at a time.
+
+\section{Continuous presentations and Borel copies}\label{present}
+
+Use the countable set $D\times\Vv$ as a common domain, with its points $(d,q)$ naming $d+\ell_{\ps^T}(q)$. The description is unique by injectivity modulo $D$. For fixed $q$, the entire element $\ell_{\ps^T}(q)$, even with all its infinitely many coordinates, depends on only finitely many bits of $T$. Only the finitely many variables in the nonzero $q_n$ need to be substituted. Addition has the form
+\[
+ (d,q)+(d',q')=
+ (d+d'+\ell_{\ps^T}(q)+\ell_{\ps^T}(q')-\ell_{\ps^T}(q+q'),q+q').
+\]
+The correction lies in $D$. The same argument applies to negation. A fixed enumeration therefore gives a continuous map $\Tr\to\AB$. Its injectivity follows from Proposition~\ref{distinct}.
+
+\begin{proof}[Proof of Theorem~\ref{trichotomy}]
+Proposition~\ref{small} covers the first two cases, and Lemma~\ref{fiber} gives the Borel fiber in the third. A failure of co-Hopfianity is witnessed by a function on $\N$ satisfying the homomorphism and injectivity tests and missing an element of $\N$. These are Borel requirements, giving the coanalytic upper bound. Well-foundedness is complete coanalytic. Indeed the complement of a coanalytic subset of Baire space is the projection of a closed set. Represent this closed set by a tree on pairs of equal-length strings. For input $x$ keep the strings $s$ paired with $x\up |s|$ and include the empty string. Membership of a string uses a finite prefix of $x$, and an infinite branch is exactly a projection witness. The reduction constructed above sends $\WF$ to $\CH$ and its complement to the complement of $\CH$, always within the given fiber. This proves case~3 and the last assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{family}]
+It remains to pass from the indicated presentations to all isomorphic copies. The stabilizers of the group laws in the full permutation group of the common domain vary Borelly as closed subgroups. Here is a direct dense family proving this. For each $a\in\Q^\times$, at every $p$ take scalar multiplication by $\lambda_p(a)$ when it is a unit, and otherwise the identity. Allow arbitrary changes in $\Aut(H_p)$ at finitely many coordinates. This countable list is dense in $\mathcal A$ for the topology of Proposition~\ref{distinct}. To match a given element on a basic neighborhood, take its rational $a$, correct the finitely many exceptional primes on the specified blocks, and match on the finitely many additional torsion coordinates tested by the neighborhood.
+
+For each listed tuple $u$ its permutation on the common domain is Borel in $T$. Indeed testing whether $u$ sends one specified point to another amounts to equality of the corresponding elements of $P$. Thus meeting an open set of permutations is a Borel test on the stabilizer, as claimed. By the parametrized coset selection lemma \cite[Lemma~4.1]{cmmr}, we can take a Borel set of pairs $(T,\sigma)$ containing one representative of each left coset of the stabilizer at $T$. Transporting $G_T$ by $\sigma$ is a Borel injection on this set. Equality of two outputs forces equality of the trees by Proposition~\ref{distinct}, and then equality of cosets. The Lusin--Souslin theorem gives a Borel image and Borel inverse. This recovers both the parameter and an isomorphism on the entire class of copies.
+\end{proof}
+
+\section{The information in a proper self-embedding}\label{effective}
+
+Write $\mathcal E_T$ for the proper self-embeddings of the common presentation of $G_T$, with the topology of pointwise convergence. For this section a function on $\N$ is given by its values. A branch is given by its successive entries.
+
+\begin{theorem}\label{effectiveT}
+There are continuous maps
+\[
+                 [T]\xrightarrow{\,J_T\,}\mathcal E_T
+                     \xrightarrow{\,B_T\,}[T],
+                  \qquad B_TJ_T=\id_{[T]}.
+\]
+They are jointly continuous in the parameter and the input on their respective domains. When $H_p=C_p$ at all primes, the group law and these maps can be chosen computable uniformly relative to $T$. For each computable tree $T$,
+\[
+ \{\deg_{\rm T}(f):f\in\mathcal E_T\}
+ =\{\mathbf d:\text{some }b\in[T]\text{ has }\deg_{\rm T}(b)\le\mathbf d\}.
+\]
+\end{theorem}
+
+\begin{proof}
+For a branch $b$ use $r_n=X_{b\up n}$. On both blocks at level $n$ take multiplication by $\lambda_p(r_n)$ and replace each nonunit by $1$. This defines $J_T(b)$ by Proposition~\ref{cross}. Each input uses finitely many blocks and hence finitely many initial segments of $b$. Its output in the common presentation depends locally on only finitely many bits of $T$. In fact its new polynomial vector is $(r_nq_n)_n$, and its torsion part is the difference between the coordinatewise image and the prescribed lift of that vector. Both terms are locally constant as whole sequences on fixing those bits and initial segments.
+
+Conversely evaluate $f$ on $(0,\delta_n(1))$. Reading the $n$th polynomial of the output recovers $r_n$ exactly. This avoids trying to infer a polynomial from a sequence with an unknown number of exceptional primes. Test the $r_n$ in order for a nonconstant term. The search stops by Corollary~\ref{ring}. Take the least variable in a fixed enumeration at that level, and at each later level choose the least occurring child of the preceding variable. Lemma~\ref{track} proves that each choice is possible. Each requested prefix of the output requires finitely many values of $f$. On a branch multiplier there is only one variable to choose at every step, giving $B_TJ_T=\id$.
+
+For the effective assertion fix a computable partition into blocks with computable membership and a computable enumeration of the common domain with computable inverse. Use the bounds from Lemma~\ref{evaluate}. For addition the correction is zero away from the primes dividing the denominators of the finitely many polynomial entries used in \eqref{lift}, including their substituted sums. In computing $J_T$, add the support of the input torsion and the primes up to the nonvanishing bounds for the finitely many active multipliers. Outside this finite list evaluation respects the products and the lift agrees with the output. Thus we compute the finite correction by a bounded calculation. The algorithm for $B_T$ already uses finite polynomial operations.
+
+For the reverse inclusion in the degree equality, take $Z_0\subseteq\N$ of degree $\mathbf d$ computing a branch $b$. Choose one prime $p_n>2$ effectively in each $A_n$. Change the scalar there to $1$ or $2$ according as $n\notin Z_0$ or $n\in Z_0$. Condition \eqref{co} allows these changes, and only finitely many additional coordinates need inspection on any given input. The resulting map is computable from $Z_0$. Its values on the torsion generators at $p_n$ compute $Z_0$. In the other direction $B_T$ computes a branch from any proper embedding.
+\end{proof}
+
+\begin{corollary}
+Co-Hopfianity on computable abelian group indices is $\Pi^1_1$-complete, with hardness witnessed by uniformly total group laws as above. There is a computable abelian group with a proper self-embedding but with no hyperarithmetic proper self-embedding.
+\end{corollary}
+\begin{proof}
+Validity of a computable group index is arithmetical. Quantifying over a possible proper self-embedding gives the upper bound. The uniform tree form of the lightface analytic sets gives hardness, and a computable ill-founded tree with no hyperarithmetic branch gives the second assertion. See \cite[Lemma 1.5, Exercise 1.6 and Lemma 2.9]{marks}.
+\end{proof}
+
+\section{Two ways to restrict the endomorphisms}\label{boundary}
+
+One might try to recognize a co-Hopfian group by testing the action on finitely many elements, or by bounding the lengths of chains of kernels. The first approach works if the elements generate a dense subgroup of the completion. Even the strongest possible bound on the chains of kernels leaves the original problem complete coanalytic.
+
+\subsection{Finitely many elements detecting an endomorphism}
+
+Even when $P=\prod_p C_p$ is procyclic, a dense subgroup need not contain a finite tuple that generates a dense subgroup of $P$. In $G_T$ the union of the supports of finitely many elements meets only finitely many blocks. The distinction is essential.
+
+\begin{proposition}\label{dense}
+Let all $H_p$ be finite and let $G$ be a countable residually finite abelian group with completion $P$. The following are equivalent.
+\begin{enumerate}
+\item Some finite tuple from $G$ generates a dense subgroup of $P$.
+\item $\End(G)$ is countable.
+\item $\Aut(G)$ is countable.
+\end{enumerate}
+Within the residually finite part of $\mathcal F(P)$, these groups form a Borel class on which co-Hopfianity is Borel.
+\end{proposition}
+\begin{proof}
+View $G$ inside $P$ by Lemma~\ref{fiber}. By Lemma~\ref{coord} the values on a dense generating tuple determine an endomorphism. This proves the first two implications in order.
+
+If no tuple works, fix an enumeration of $G$. For each $n$ the first $n$ elements fail to generate $H_p$ under projection at infinitely many primes. Indeed one could correct finitely many failures by adjoining finitely many elements of $D$. Generation in every coordinate suffices by the Chinese remainder theorem. Choose distinct such primes $p_n>2$, and let $U$ be the proper subgroup generated by the first $n$ projections in $H_{p_n}$. Some nonzero homomorphism $\chi:H_{p_n}\to\mathbb F_{p_n}$ kills $U$. Choose $y$ of order $p_n$. The map
+\[
+                 x\longmapsto x+a\chi(x)y
+\]
+fixes $U$ pointwise and is a nonidentity automorphism for any nonzero $a$ with $1+a\chi(y)\ne0$. Such $a$ exists, and applying $\chi$ shows that the kernel is zero. Choose independently between this map and the identity at each $p_n$. Every element changes at only finitely many primes, both for the product map and its inverse. We get continuum many automorphisms of $G$, distinguished on $D$.
+
+On the Borel fiber, residual finiteness is $\bigcap_n nG=0$. The first condition requires a single tuple generating $G/nG$ for every $n$. All these tests are Borel. On this class the Borel set of pairs consisting of a group and a proper self-embedding has countable sections. Its projection is Borel by the Lusin--Novikov theorem.
+\end{proof}
+
+For countable abelian groups, countability of the endomorphism ring is the familiar self-smallness criterion \cite{fuchs}. In the setting of Proposition~\ref{dense} one can see it directly. A map from $G$ into a direct sum of copies of $G$ has only finitely many nonzero components if there is a dense generating tuple, by testing on that tuple. In its absence, subtract the identity from the individual automorphisms at the chosen primes. The resulting nonzero maps together take values in a direct sum, since each element is killed by all but finitely many of them. The projection condition in finite torsion-free rank occurs in \cite[Corollary~2.2]{abw}. Proposition~\ref{dense} uses the automorphisms alone to detect failure of dense generation, even at infinite rank.
+
+\subsection{Stabilization of kernels and images}
+
+Take $P=\prod_p C_p$ with all primes present. In the residually finite part of $\mathcal F(P)$ all endomorphisms act by scalars at each prime. Thus for every $f$ one always has $\ker f=\ker f^2$. In the terminology of \cite{dk} these groups are uniformly strongly Hopfian with bound one. Replacing kernels by images changes the complexity.
+
+\begin{theorem}\label{regular}
+Within this Borel class each of the following properties is complete coanalytic.
+\begin{enumerate}
+\item For every $f\in\End(G)$ the images of its powers eventually stabilize.
+\item $f(G)=f^2(G)$ for every $f\in\End(G)$.
+\item $\End(G)$ is von Neumann regular.
+\item $\End(G)$ is unit-regular.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $f^\dagger$ for the ambient scalar map taking reciprocal values where $f$ is nonzero and zero elsewhere. A regular ring requires $fgf=f$ for some $g$ for each $f$, and a unit-regular ring requires such a $g$ invertible \cite{bc}. In our rings regularity gives $f^\dagger=gfg$ by coordinatewise calculation. Conversely, if $f^\dagger$ preserves $G$, the map
+\[
+               g=f^\dagger+1-ff^\dagger
+\]
+is a unit with inverse $f+1-ff^\dagger$ and $fgf=f$. Commutativity then gives $f(G)=f^2(G)$. This implies stabilization. Stabilization for an injection implies surjectivity by cancelling powers.
+
+For the upper bounds, stabilization for a fixed $f$ is Borel. So is preservation by $f^\dagger$. Choose a generator of $G/pG$ by first occurrence in the enumeration, and compute the residues of every $x$ and the scalar of $f$ by Borel tests modulo $pG$. For each $x$ require some $y$ with all the residues prescribed by the reciprocal rule. The coordinate embedding is injective. Universal quantification over $f$ gives the coanalytic bounds.
+
+For hardness use the groups $G_T$. When $T$ is well-founded, Lemma~\ref{track} gives the same rational multiplier $a$ at every level for an arbitrary endomorphism. If $a\ne0$, then $f^\dagger$ has multiplier $1/a$ outside a finite exceptional set per block. If $a=0$, its reciprocal map is again supported on a finite set per block. Both preserve $G_T$ by Proposition~\ref{cross}. When $T$ has a branch the proper embedding already violates stabilization. This proves all four reductions.
+\end{proof}
+
+\clearpage
+\section*{Formal verification}
+
+The Lean theorem \texttt{CoHopf.question\_1\_8} proves the assertion about $\CH$ in Theorem~\ref{trichotomy}. It uses the product topology on binary tables on $\N$. Within the abelian group laws the missing operations are recovered continuously. The identity is the unique solution of $e+e=e$, and the inverse of $x$ is the unique solution of $x+y=e$. One table entry fixes the first answer locally and one further entry fixes the second.
+
+The formal construction takes $H_p=C_p$ at every prime. It chooses rational evaluations for finite lists of tests before reduction modulo sufficiently large primes. For the descriptive step it represents a nonempty analytic set as the range of a continuous map $h$ on Baire space. The tree at $x$ consists of the initial segments $s$ which extend to some $y$ with $h(y)\up |s|=x\up |s|$. A branch gives a sequence of witnesses converging to the branch, so continuity gives an actual preimage. The formal definition permits the empty tree, used for the empty analytic set.
+
+The files also prove the torsion-image assertion, Hopficity and the four algebraic tests of Theorem~\ref{regular} on this family. The general completion theorem, elementarity, the topology of the automorphism groups, the passage to copies, the effective results and the remaining descriptive bounds are proved in the text. The \href{https://github.com/GhoulRabbit/co-hopfian-abelian-groups/tree/main/lean}{Lean directory} contains the sources, build instructions and dependency audit.
+
+\section*{Acknowledgment}
+Zirun Nie proposed pursuing open problems in mathematical logic and requested explicit checks of the constructions. Astra, the OpenAI Codex assistant, identified Question~1.8, developed the inverse limit construction and the proofs, checked the related literature, wrote the manuscript, formalized the results described above in Lean and ran the formal and finite checks.
+
+\begin{thebibliography}{10}
+\setlength{\itemsep}{4bp}
+\bibitem{abw} U.~Albrecht, S.~Breaz and W.~Wickless, Self-small abelian groups, \emph{Bull. Aust. Math. Soc.} 80 (2009), 205--216. \href{https://doi.org/10.1017/S0004972709000185}{Article}.
+\bibitem{ags} M.~Asgharzadeh, M.~Golshani and S.~Shelah, Co-Hopfian and boundedly endo-rigid mixed abelian groups, \emph{Pacific J. Math.} 327 (2023), 183--232. \href{https://doi.org/10.2140/pjm.2023.327.183}{Article}.
+\bibitem{bj} H.~Baik and W.~Jang, Co-Hopfianity is not a profinite property, \href{https://arxiv.org/abs/2603.04197}{arXiv:2603.04197}, 2026.
+\bibitem{bc} S.~Breaz and G.~Călugăreanu, Abelian groups with unit-regular endomorphism ring, \href{https://math.ubbcluj.ro/~calu/unit-re3.pdf}{author manuscript}, p.~1.
+\bibitem{cmmr} R.~Camerlo, A.~Marcone and L.~Motto Ros, Invariantly universal analytic quasi-orders, \emph{Trans. Amer. Math. Soc.} 365 (2013), 1901--1931. \href{https://arxiv.org/pdf/1003.4932\#page=7}{Lemma~4.1}.
+\bibitem{dk} P.~V.~Danchev and P.~W.~Keef, On strongly Hopfian mixed abelian groups, \href{https://arxiv.org/abs/2605.29735}{arXiv:2605.29735}, 2026.
+\bibitem{fuchs} L.~Fuchs, \emph{Abelian Groups}, Springer Monographs in Mathematics, \href{https://doi.org/10.1007/978-3-319-19422-6}{Springer}, 2015.
+\bibitem{kechris} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, \href{https://doi.org/10.1007/978-1-4612-4190-4}{Springer}, 1995.
+\bibitem{marks} A.~Marks, \emph{Effective Descriptive Set Theory}, \href{https://math.berkeley.edu/~marks/notes/edst_notes3.pdf}{lecture notes}, August 21, 2024.
+\bibitem{ps} G.~Paolini and S.~Shelah, Anti-classification results for rigidity conditions in abelian and nilpotent groups, \href{https://arxiv.org/abs/2303.03778v2}{arXiv:2303.03778v2}, 2023. See \href{https://arxiv.org/pdf/2303.03778v2\#page=3}{Question~1.8} and Corollary~6.7.
+\end{thebibliography}
+\end{document}

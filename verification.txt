@@ -1,0 +1,4 @@
+one-arrow coordinate multipliers (tested, preserved) 1024 38
+binary trees (total, height below 3, branch tests, delayed detections) 676 25 2080 5904
+mixed primary coordinates (inverse checks, nonunits repaired) 4736 6
+scalar regularity tests 30
