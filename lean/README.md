@@ -2,7 +2,7 @@
 
 [CoHopMain.lean](CoHopMain.lean) proves `CoHopf.question_1_8`. Its statement exposes the quantifiers over functions on the naturals and uses mathlib's `MeasureTheory.AnalyticSet` and `Continuous`. It asserts both analyticity of the complement and hardness under continuous reduction from every subset of Baire space with analytic complement. The reduction always outputs abelian group laws.
 
-## How to read the development
+## Structure of the formalization
 
 * [CoHopTables](CoHopTables.lean) defines the space of binary tables. Commutativity, associativity, a left identity, and right inverses give exactly the abelian group laws. The tests quantify over all total functions on the domain. The transport argument checks both directions between this definition and bundled additive maps. Nothing requires a homomorphism to be continuous on the completion.
 * [CoHopUpper](CoHopUpper.lean) realizes the complement as the projection of a Borel set of pairs. This includes tables that violate the group axioms. [CoHopProjection](CoHopProjection.lean) proves the reduction from analytic membership to the existence of an infinite branch, including its continuity after passage to the group law.
