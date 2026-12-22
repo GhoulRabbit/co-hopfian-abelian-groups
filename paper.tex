@@ -61,7 +61,7 @@
 \noindent\textbf{Abstract.}
 We prove that the co-Hopfian groups form a complete coanalytic set among countable abelian groups, answering Question~1.8 of Paolini and Shelah. The result holds for every prescribed infinite profinite abelian completion with finite primary factors. We construct dense subgroups whose self-embeddings all extend to automorphisms of the completion. To decide whether the inverses preserve the subgroup, we represent endomorphisms modulo maps with torsion image by coherent sequences of polynomials. Tracking a single variable in such a sequence recovers a branch of a tree.
 
-\section{Inverting an embedding}
+\section{Invertibility of self-embeddings of abelian groups}
 
 Suppose an endomorphism $f$ of an abelian group $G$ induces a bijection on every quotient $G/nG$. To solve $f(x)=y$ we can solve the equation modulo each $n$. Uniqueness makes the solutions compatible. If all the $G/nG$ are finite, we have found a solution in the profinite completion. What forces it to lie in $G$?
 
@@ -118,7 +118,7 @@ The one-variable example gives the obstruction to surjectivity. To encode a tree
 \]
 The maps $\ps_n$ substitute a parent variable for each surviving child variable. Comparing multiplication on the two families forces the multipliers to be compatible under the substitutions. The $q_n$ have finite support in $n$, keeping the group countable. The multipliers can be nonzero at every level, leaving room for an infinite branch.
 
-\section{What the finite quotients determine}\label{completion}
+\section{Restrictions imposed by finite quotients}\label{completion}
 
 We record the elementary algebra of the completion, including the descriptive upper bounds needed in Theorem~\ref{trichotomy}. Write $nG=\{ng:g\in G\}$ for $n\geq1$.
 
@@ -265,7 +265,7 @@ Every proper self-embedding here has cokernel $\Q^{(\N)}$. Indeed each index fro
 
 For $H_p=C_p$ the kernel $I_\ps$ is precisely the scalar tuples supported on a finite set in each block. Taking one nonzero coordinate from every block gives a map with torsion image of unbounded exponent. Confusing this ideal with the finite-support ideal would invalidate the lifting step.
 
-\section{Reading a branch from an arbitrary embedding}\label{tree}
+\section{Branch extraction from an embedding}\label{tree}
 
 Index the variables of $R$ as $X_s$ for $s\in\N^{<\N}$, together with one more variable $Z$. For $s\ne\varnothing$ write $s^-$ for its immediate predecessor. Fix a computable sequence $(v_n)$ listing every finite sequence infinitely often. For a tree $T$ define substitutions
 \begin{align}
@@ -367,7 +367,7 @@ Co-Hopfianity on computable abelian group indices is $\Pi^1_1$-complete, with ha
 Validity of a computable group index is arithmetical. Quantifying over a possible proper self-embedding gives the upper bound. The uniform tree form of the lightface analytic sets gives hardness, and a computable ill-founded tree with no hyperarithmetic branch gives the second assertion. See \cite[Lemma 1.5, Exercise 1.6 and Lemma 2.9]{marks}.
 \end{proof}
 
-\section{Two ways to restrict the endomorphisms}\label{boundary}
+\section{Restrictions on the endomorphism ring}\label{boundary}
 
 One might try to recognize a co-Hopfian group by testing the action on finitely many elements, or by bounding the lengths of chains of kernels. The first approach works if the elements generate a dense subgroup of the completion. Even the strongest possible bound on the chains of kernels leaves the original problem complete coanalytic.
 
@@ -433,7 +433,7 @@ The formal construction takes $H_p=C_p$ at every prime. It chooses rational eval
 The files also prove the torsion-image assertion, Hopficity and the four algebraic tests of Theorem~\ref{regular} on this family. The general completion theorem, elementarity, the topology of the automorphism groups, the passage to copies, the effective results and the remaining descriptive bounds are proved in the text. The \href{https://github.com/GhoulRabbit/co-hopfian-abelian-groups/tree/main/lean}{Lean directory} contains the sources, build instructions and dependency audit.
 
 \section*{Acknowledgment}
-Zirun Nie proposed pursuing open problems in mathematical logic and requested explicit checks of the constructions. Astra, the OpenAI Codex assistant, identified Question~1.8, developed the inverse limit construction and the proofs, checked the related literature, wrote the manuscript, formalized the results described above in Lean and ran the formal and finite checks.
+I proposed pursuing open problems in mathematical logic and requested explicit checks of the constructions. Astra, an AI assistant from OpenAI, identified Question~1.8, developed the inverse limit construction and the proofs, checked the related literature, wrote the manuscript, formalized the results described above in Lean and ran the formal and finite checks.
 
 \begin{thebibliography}{10}
 \setlength{\itemsep}{4bp}
